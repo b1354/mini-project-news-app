@@ -1,6 +1,6 @@
 export interface ArticleSource {
-    id: string | null;
-    name: string;
+  id: string | null;
+  name: string;
 }
 
 export interface Article {
@@ -13,16 +13,41 @@ export interface Article {
   publishedAt: string;
   content: string | null;
 }
-export interface RespArticleSuccess {
-  status: 'ok';
-  totalResults: number;
-  articles: Article[];
+
+export interface RespArticle {
+  status: string;
+  totalResults?: number;
+  articles?: Article[];
+  code?: string;
+  message?: string;
 }
 
-export interface RespArticleError {
-  status: 'error';
-  code: string;
-  message: string;
+export interface  PaginationParams {
+  pageSize?: number;
+  page?: number;
+} 
+
+export interface GetEveryArticlesParams extends PaginationParams {
+  q?: string;
+  searchIn?: 'title' | 'description' | 'content';
+  sources?: string;
+  domains?: string;
+  excludeDomains?: string;
+  from?: string;
+  to?: string;
+  language?: string;
+  sortBy?: 'relevancy' | 'popularity' | 'publishedAt';
 }
 
-export type RespArticle = RespArticleSuccess | RespArticleError;
+export interface GetArticlesParams extends PaginationParams {
+  country?: string;
+  category?: string;
+  sources?: string;
+  q?: string;
+}
+
+export interface GetSourcesParams {
+  category?: string;
+  language?: string;
+  country?: string;
+}

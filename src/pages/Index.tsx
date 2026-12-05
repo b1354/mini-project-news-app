@@ -1,11 +1,14 @@
 import { Button } from '@mui/material'
 
-const IndexPages = () => {
+const Index = () => {
+
   return (
+    <>
     <Button variant="contained" color="primary">
         Hello World
     </Button>
+    </>
   )
 }
 
-export default IndexPages
+export default Index

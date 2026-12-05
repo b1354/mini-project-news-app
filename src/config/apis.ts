@@ -1,9 +1,11 @@
-type RequestConfig = {
-  params?: Record<string, string>;
+import { config } from '@/config';
+
+interface RequestConfig {
+  params?: Record<string, any>;
   headers?: HeadersInit;
 };
 
-export class Fetcher {
+class Api {
   private baseURL: string;
   private apiKey: string;
 
@@ -52,12 +54,12 @@ export class Fetcher {
     return this.request<T>('GET', endpoint, config);
   }
 
-  post<T>(
+  async post<T>(
     endpoint: string,
     body?: unknown,
     config?: RequestConfig
   ) {
-    return this.request<T>('POST', endpoint, config, body);
+    return await this.request<T>('POST', endpoint, config, body);
   }
 
   put<T>(
@@ -80,3 +82,8 @@ export class Fetcher {
     return this.request<T>('DELETE', endpoint, config);
   }
 }
+
+export const api = new Api({
+  baseURL: config.api_baseurl,
+  apiKey: config.api_key
+})

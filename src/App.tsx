@@ -1,9 +1,9 @@
-import IndexPages from "./pages/IndexPages"
+import Index from "./pages/Index"
 
 function App() {
   return (
     <>
-      <IndexPages />
+      <Index />
     </>
   )
 }
