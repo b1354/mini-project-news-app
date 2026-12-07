@@ -1,7 +1,7 @@
 import { config } from '@/config';
 
 interface RequestConfig {
-  params?: Record<string, any>;
+  params?: Record<string, string>;
   headers?: HeadersInit;
 };
 

@@ -1,26 +1,42 @@
+
+import type { ITheme, ThemeMode, ThemeName } from '@/themes';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-type ThemeMode = 'light' | 'dark';
-
-interface ThemeState {
-    mode: ThemeMode;
-}
-
-const getInitialTheme = (): ThemeMode => {
+const getInitialTheme = (): ITheme => {
     const savedTheme = localStorage.getItem('theme');
+    const savedMode = localStorage.getItem('mode');
 
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-        return savedTheme;
+    let theme: ThemeName;
+
+    switch (savedTheme) {
+        case 'classic':
+            theme = 'classic';
+            break;
+        case 'newspaper':
+            theme = 'newspaper';
+            break;
+        case 'noir':
+            theme = 'noir';
+            break;
+        case 'cyber':
+            theme = 'cyber';
+            break;
+        default:
+            theme = 'newspaper';
+            break;
     }
 
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+    const mode: ThemeMode =
+        savedMode === 'light' || savedMode === 'dark'
+            ? savedMode
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+
+    return { theme, mode };
 };
 
-const initialState: ThemeState = {
-    mode: getInitialTheme(),
-};
+const initialState: ITheme = getInitialTheme();
 
 export const themeSlice = createSlice({
     name: 'theme',
@@ -28,11 +44,21 @@ export const themeSlice = createSlice({
     reducers: {
         toggleTheme: (state) => {
             state.mode = state.mode === 'light' ? 'dark' : 'light';
+            localStorage.setItem('mode', state.mode);
         },
-        setTheme: (state, action: PayloadAction<ThemeMode>) => {
+
+        setMode: (state, action: PayloadAction<ThemeMode>) => {
             state.mode = action.payload;
+            localStorage.setItem('mode', action.payload);
+        },
+
+        setTheme: (state, action: PayloadAction<ThemeName>) => {
+            state.theme = action.payload;
+            localStorage.setItem('theme', action.payload);
         },
     },
 });
 
-export const { toggleTheme, setTheme } = themeSlice.actions;
+export const { toggleTheme, setMode, setTheme } = themeSlice.actions;
+
+export default themeSlice.reducer;

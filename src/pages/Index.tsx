@@ -1,12 +1,12 @@
-import { Button } from '@mui/material'
+import Layout from './Layout'
+import TestComponent from './TestComponent'
 
 const Index = () => {
-
   return (
     <>
-    <Button variant="contained" color="primary">
-        Hello World
-    </Button>
+      <Layout>
+        <TestComponent />
+      </Layout>
     </>
   )
 }

@@ -7,14 +7,18 @@ export const store = configureStore({
     }
 })
 
-let previousTheme = store.getState().theme.mode;
+let previousTheme = store.getState().theme;
 
 store.subscribe(() => {
-  const currentTheme = store.getState().theme.mode;
-
-  if (currentTheme !== previousTheme) {
+  const currentTheme = store.getState().theme;
+  if (
+    currentTheme.theme !== previousTheme.theme ||
+    currentTheme.mode !== previousTheme.mode
+  ) {
     previousTheme = currentTheme;
-    localStorage.setItem('theme', currentTheme);
+
+    localStorage.setItem('theme', currentTheme.theme);
+    localStorage.setItem('mode', currentTheme.mode);
   }
 });
 

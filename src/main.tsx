@@ -3,21 +3,24 @@ import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
 
 import App from '@/App'
-import AppThemeProvider from '@/providers/mui-theme-provider'
-import { QueryProvider } from '@/providers/query-provider'
+import { QueryProvider } from '@/providers/QueryProvider'
 import { store } from '@/store'
 
 import '@/index.css'
+import AppThemeProvider from '@/providers/AppThemeProvider'
+import ErrorBoundary from '@/components/error-boundary/ErrorBoundary'
 
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
-      <QueryProvider>
-        <AppThemeProvider>
-          <App />
-        </AppThemeProvider>
-      </QueryProvider>
+      <AppThemeProvider>
+        <ErrorBoundary>
+          <QueryProvider>
+            <App />
+          </QueryProvider>
+        </ErrorBoundary>
+      </AppThemeProvider>
     </Provider>
   </StrictMode>,
 )
