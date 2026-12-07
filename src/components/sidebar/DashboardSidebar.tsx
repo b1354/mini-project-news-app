@@ -1,0 +1,205 @@
+import {
+    Box,
+    Typography,
+    Divider,
+    Card,
+    CardContent,
+    List,
+    ListItem,
+    ListItemIcon,
+    ListItemText,
+    Skeleton,
+} from '@mui/material';
+import {
+    Article as ArticleIcon,
+    Bookmark as BookmarkIcon,
+    Source as SourceIcon,
+    TrendingUp,
+} from '@mui/icons-material';
+
+interface SourceStat {
+    name: string;
+    count: number;
+    percentage: number;
+}
+
+interface DashboardSidebarProps {
+    totalArticles: number;
+    totalBookmarks: number;
+    topSources: SourceStat[];
+    isLoading?: boolean;
+}
+
+const mockTopSources: SourceStat[] = [
+    { name: 'BBC News', count: 42, percentage: 28 },
+    { name: 'TechCrunch', count: 35, percentage: 23 },
+    { name: 'Reuters', count: 28, percentage: 19 },
+    { name: 'The Verge', count: 22, percentage: 15 },
+    { name: 'Ars Technica', count: 15, percentage: 10 },
+    { name: 'Others', count: 8, percentage: 5 },
+];
+
+const mockDashboardData = {
+    totalArticles: 150,
+    totalBookmarks: 23,
+    topSources: mockTopSources,
+};
+
+export const DashboardSidebar = ({
+    totalArticles = mockDashboardData.totalArticles,
+    totalBookmarks = mockDashboardData.totalBookmarks,
+    topSources = mockDashboardData.topSources,
+    isLoading = false,
+}: DashboardSidebarProps) => {
+    const stats = [
+        {
+            label: 'Total Articles',
+            value: totalArticles,
+            icon: <ArticleIcon sx={{ fontSize: 28 }} />,
+            color: 'primary',
+            trend: '+12%',
+        },
+        {
+            label: 'Bookmarks',
+            value: totalBookmarks,
+            icon: <BookmarkIcon sx={{ fontSize: 28 }} />,
+            color: 'secondary',
+            trend: '+5',
+        },
+        {
+            label: 'Sources',
+            value: topSources.length,
+            icon: <SourceIcon sx={{ fontSize: 28 }} />,
+            color: 'success',
+            trend: '2 new',
+        },
+    ];
+
+    return (
+        <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'auto', p: 2 }}>
+            {/* Header */}
+            <Box sx={{ mb: 3 }}>
+                <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
+                    Dashboard
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                    Overview of your news feed
+                </Typography>
+            </Box>
+
+            {/* Stats Cards */}
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 3 }}>
+                {stats.map((stat, index) => (
+                    <Box key={index} sx={{ flex: '1 1 280px', minWidth: 280, maxWidth: '100%' }}>
+                        <Card
+                            sx={{
+                                height: '100%',
+                                borderLeft: 4,
+                                borderLeftColor: `${stat.color}.main`,
+                                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                                '&:hover': {
+                                    transform: 'translateY(-2px)',
+                                    boxShadow: 3,
+                                },
+                            }}
+                        >
+                            <CardContent>
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                    <Box>
+                                        <Typography variant="caption" color="text.secondary" gutterBottom>
+                                            {stat.label}
+                                        </Typography>
+                                        {isLoading ? (
+                                            <Skeleton width={60} height={32} variant="rectangular" />
+                                        ) : (
+                                            <Typography variant="h4" sx={{ fontWeight: 700, lineHeight: 1 }}>
+                                                {stat.value}
+                                            </Typography>
+                                        )}
+                                        <Typography variant="caption" sx={{ mt: 0.5, fontWeight: 500, color: `${stat.color}.main` }}>
+                                            {stat.trend}
+                                        </Typography>
+                                    </Box>
+                                    <Box sx={{ color: `${stat.color}.main`, opacity: 0.8 }}>
+                                        {stat.icon}
+                                    </Box>
+                                </Box>
+                            </CardContent>
+                        </Card>
+                    </Box>
+                ))}
+            </Box>
+
+            <Divider sx={{ my: 2 }} />
+
+            {/* Top Sources */}
+            <Box>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <TrendingUp sx={{ fontSize: 20 }} />
+                        Top Sources
+                    </Typography>
+                    {isLoading && <Skeleton width={80} height={24} />}
+                </Box>
+
+                <List dense disablePadding sx={{ maxHeight: 300, overflow: 'auto' }}>
+                    {isLoading ? (
+                        Array.from({ length: 5 }).map((_, i) => (
+                            <ListItem key={i} sx={{ py: 1 }}>
+                                <Skeleton width={32} height={32} variant="circular" />
+                                <Skeleton width={120} height={16} />
+                                <Skeleton width={60} height={16} variant="rectangular" />
+                            </ListItem>
+                        ))
+                    ) : topSources.length > 0 ? (
+                        topSources.map((source, index) => (
+                            <ListItem key={source.name} sx={{ py: 1, borderBottom: index < topSources.length - 1 ? 1 : 0, borderColor: 'divider' }}>
+                                <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'primary.main' }}>
+                                        #{index + 1}
+                                    </Typography>
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={
+                                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                                            {source.name}
+                                        </Typography>
+                                    }
+                                    secondary={
+                                        <Typography variant="caption" color="text.secondary">
+                                            {source.count} articles
+                                        </Typography>
+                                    }
+                                />
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 100 }}>
+                                    <Box sx={{ flex: 1, height: 6, borderRadius: 3, bgcolor: 'action.hover', overflow: 'hidden' }}>
+                                        <Box
+                                            sx={{
+                                                height: '100%',
+                                                width: `${source.percentage}%`,
+                                                bgcolor: 'primary.main',
+                                                borderRadius: 3,
+                                                transition: 'width 0.5s ease-out',
+                                            }}
+                                        />
+                                    </Box>
+                                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'primary.main', minWidth: 40, textAlign: 'right' }}>
+                                        {source.percentage}%
+                                    </Typography>
+                                </Box>
+                            </ListItem>
+                        ))
+                    ) : (
+                        <ListItem sx={{ py: 3, textAlign: 'center' }}>
+                            <Typography variant="body2" color="text.secondary">
+                                No sources available
+                            </Typography>
+                        </ListItem>
+                    )}
+                </List>
+            </Box>
+        </Box>
+    );
+};
+
+export default DashboardSidebar;

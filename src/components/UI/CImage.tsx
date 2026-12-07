@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
-import { Box, Skeleton } from '@mui/material';
+import { Box, Skeleton, type SxProps } from '@mui/material';
+import CImagePlaceholder from './CImagePlaceholder';
 
 interface CImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -10,6 +11,7 @@ interface CImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
   borderRadius?: number | string;
   classNameImg?: string;
+  sx?: SxProps
 }
 
 const CImage = (props: CImageProps) => {
@@ -37,6 +39,7 @@ const CImage = (props: CImageProps) => {
           sx={{
             position: 'absolute',
             inset: 0,
+            ...props.sx
           }}
         />
       )}
@@ -56,21 +59,13 @@ const CImage = (props: CImageProps) => {
             objectFit: props.objectFit,
             opacity: loaded ? 1 : 0,
             transition: 'opacity 0.3s ease',
+            ...props.sx
           }}
         />
       )}
 
       {error && (
-        <Skeleton
-          variant="rectangular"
-          animation={false}
-          width="100%"
-          height="100%"
-          sx={{
-            position: 'absolute',
-            inset: 0,
-          }}
-        />
+        <CImagePlaceholder />
       )}
     </Box>
   );

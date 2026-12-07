@@ -26,6 +26,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 
 import CImage from '@/components/UI/CImage';
 import CSearchbar from '@/components/UI/CSearchbar'
+import NewsFeed from '@/components/news/NewsFeed';
 
 export default function ThemePreviewPage() {
   return (
@@ -292,6 +293,8 @@ export default function ThemePreviewPage() {
               borderRadius={2}
             />
           </Box>
+
+          <NewsFeed />
         </Stack>
       </Container>
     </Box>

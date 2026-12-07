@@ -1,16 +1,13 @@
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
-import {
-    Box,
-    useMediaQuery,
-} from '@mui/material';
-
-import { useTheme } from '@mui/material/styles';
-
+import { Box } from '@mui/material';
 import Sidebar from '@/components/sidebar/Sidebar';
 import MobileSidebar from '@/components/sidebar/MobileSidebar';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { useBreakpoint } from '@/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/redux-hook';
+import { toggleSidebar } from '@/store/sidebar-slice';
 
 interface LayoutProps {
     children: ReactNode;
@@ -24,15 +21,14 @@ const COLLAPSED_WIDTH = 0; // Full collapse
 
 export default function Layout({
     children,
-    activePage = 'home',
     bookmarkCount = 0,
     onNavigate,
 }: LayoutProps) {
-    const theme = useTheme();
-
-    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
-    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const {open} = useAppSelector((state) => state.sidebar)
+    const { isMobile } = useBreakpoint();
+    const { activeArticles } = useAppSelector((state) => state.article)
+    
+    const dispatch = useAppDispatch()
 
     return (
         <Box
@@ -54,8 +50,8 @@ export default function Layout({
                 }}
             >
                 <Navbar
-                    sidebarCollapsed={sidebarCollapsed}
-                    onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
+                    sidebarCollapsed={open}
+                    onToggleSidebar={() => dispatch(toggleSidebar())}
                 />
                 <Box
                     component="main"
@@ -81,7 +77,7 @@ export default function Layout({
             {!isMobile && (
                 <Box
                     sx={{
-                        width: sidebarCollapsed
+                        width: !open
                             ? COLLAPSED_WIDTH
                             : SIDEBAR_WIDTH,
                         flexShrink: 0,
@@ -90,8 +86,8 @@ export default function Layout({
                     }}
                 >
                     <Sidebar
-                        collapsed={sidebarCollapsed}
-                        activePage={activePage}
+                        collapsed={!open}
+                        selectedArticle={activeArticles}
                         bookmarkCount={bookmarkCount}
                         onNavigate={onNavigate}
                     />
@@ -101,12 +97,11 @@ export default function Layout({
             {/* Mobile Sidebar */}
             {isMobile && (
                 <MobileSidebar
-                    open={sidebarCollapsed}
-                    onClose={() => setSidebarCollapsed(false)}
-                    activePage={activePage}
+                    open={open}
                     bookmarkCount={bookmarkCount}
                     onNavigate={onNavigate}
-                    onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+                    selectedArticle={activeArticles}
+                    onToggleCollapse={() => dispatch(toggleSidebar())}
                 />
             )}
         </Box>

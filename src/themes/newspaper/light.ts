@@ -23,18 +23,38 @@ const lightTheme = createTheme({
     divider: '#D4D4D4',
   },
   typography: {
-    fontFamily: '"Inter", sans-serif',
+    fontFamily: '"Plus Jakarta Sans", sans-serif',
+
     h1: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Cormorant Garamond", serif',
       fontWeight: 700,
+      letterSpacing: '-0.03em',
     },
     h2: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Cormorant Garamond", serif',
       fontWeight: 700,
+      letterSpacing: '-0.02em',
     },
     h3: {
-      fontFamily: '"Playfair Display", serif',
-      fontWeight: 700,
+      fontFamily: '"Cormorant Garamond", serif',
+      fontWeight: 600,
+    },
+    h4: {
+      fontFamily: '"Cormorant Garamond", serif',
+      fontWeight: 600,
+    },
+    h5: {
+      fontWeight: 600,
+    },
+    h6: {
+      fontWeight: 600,
+    },
+    button: {
+      fontWeight: 600,
+      textTransform: 'none',
+    },
+    body1: {
+      lineHeight: 1.7,
     },
   },
 });

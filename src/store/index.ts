@@ -1,9 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { themeSlice } from "./theme-slice";
+import { articleSlice } from "./article-slice";
+import { sidebarSlice } from "./sidebar-slice";
 
 export const store = configureStore({
     reducer: {
-        theme: themeSlice.reducer
+        theme: themeSlice.reducer,
+        article: articleSlice.reducer,
+        sidebar: sidebarSlice.reducer,
     }
 })
 

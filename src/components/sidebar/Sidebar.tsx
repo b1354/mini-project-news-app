@@ -1,17 +1,18 @@
 import { Box } from '@mui/material';
 import { SidebarContent } from './SidebarContent';
+import type { Article } from '@/types/article';
 
 interface SidebarProps {
-    activePage?: string;
     bookmarkCount?: number;
     collapsed?: boolean;
+    selectedArticle?: Article | null | undefined;
     onNavigate?: (page: string) => void;
 }
 
 const Sidebar = ({
-    activePage = 'home',
     bookmarkCount = 0,
     collapsed = false,
+    selectedArticle,
     onNavigate,
 }: SidebarProps) => {
     return (
@@ -19,8 +20,9 @@ const Sidebar = ({
             sx={{
                 width: '100%',
                 minWidth: 0,
-                height: '100%',
-                minHeight: '100vh',
+                height: '100vh',
+                position: 'sticky',
+                top: 0,
                 display: 'flex',
                 flexDirection: 'column',
                 bgcolor: 'background.paper',
@@ -29,16 +31,17 @@ const Sidebar = ({
                 p: collapsed ? 0 : 2.5,
                 boxSizing: 'border-box',
                 transition: 'padding 0.2s ease',
-                overflow: 'hidden',
+                overflowY: 'auto',
+                overflowX: 'hidden',
             }}
         >
             {!collapsed && (
                 <SidebarContent
-                    activePage={activePage}
                     bookmarkCount={bookmarkCount}
                     collapsed={collapsed}
                     mobile={false}
                     onNavigate={onNavigate}
+                    selectedArticle={selectedArticle}
                 />
             )}
         </Box>

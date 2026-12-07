@@ -1,11 +1,11 @@
+import NewsFeed from '@/components/news/NewsFeed'
 import Layout from './Layout'
-import TestComponent from './TestComponent'
 
 const Index = () => {
   return (
     <>
       <Layout>
-        <TestComponent />
+        <NewsFeed />
       </Layout>
     </>
   )

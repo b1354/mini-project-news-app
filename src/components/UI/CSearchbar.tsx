@@ -1,6 +1,6 @@
-
 import {
     Box,
+    Button,
     TextField,
     InputAdornment,
     IconButton,
@@ -34,19 +34,18 @@ interface SearchBarProps {
 const defaultCategories: SearchCategory[] = [
     { value: 'all', label: 'All' },
     { value: 'business', label: 'Business' },
+    { value: 'technology', label: 'Tech' },
+    { value: 'sports', label: 'Sports' },
     { value: 'entertainment', label: 'Entertainment' },
-    { value: 'general', label: 'General' },
     { value: 'health', label: 'Health' },
     { value: 'science', label: 'Science' },
-    { value: 'sports', label: 'Sports' },
-    { value: 'technology', label: 'Technology' },
 ];
 
 const SearchBar = ({
     categories = defaultCategories,
     onSearch,
     placeholder = 'Search news...',
-    sx
+    sx,
 }: SearchBarProps) => {
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState('all');
@@ -89,7 +88,9 @@ const SearchBar = ({
             elevation={0}
             sx={{
                 display: 'flex',
-                alignItems: 'center',
+                // xs-sm: tumpuk vertikal, md ke atas: satu baris
+                flexDirection: { xs: 'column', md: 'row' },
+                alignItems: { xs: 'stretch', md: 'center' },
                 width: '100%',
                 p: 1.5,
                 px: 2,
@@ -99,48 +100,10 @@ const SearchBar = ({
                 '&:focus-within': {
                     borderColor: 'primary.main',
                 },
-                ...sx
+                ...sx,
             }}
         >
-            {/* Category */}
-            <FormControl
-                size="small"
-                sx={{
-                    width: 160,
-                    flexShrink: 0,
-                }}
-            >
-                <InputLabel id="search-category-label">
-                    Category
-                </InputLabel>
-
-                <Select
-                    labelId="search-category-label"
-                    id="search-category"
-                    value={category}
-                    label="Category"
-                    onChange={(event) => setCategory(event.target.value)}
-                    sx={{ border: '1px solid divider' }}
-                >
-                    {categories.map((item) => (
-                        <MenuItem key={item.value} value={item.value}>
-                            {item.label}
-                        </MenuItem>
-                    ))}
-                </Select>
-            </FormControl>
-
-            {/* Divider */}
-            <Box
-                sx={{
-                    width: '1px',
-                    height: 36,
-                    bgcolor: 'divider',
-                    flexShrink: 0,
-                }}
-            />
-
-            {/* Search */}
+            {/* Search: di mobile tampil paling atas */}
             <TextField
                 inputRef={inputRef}
                 value={query}
@@ -155,7 +118,10 @@ const SearchBar = ({
                 variant="outlined"
                 size="small"
                 fullWidth
-                sx={{ borderColor: 'divider' }}
+                sx={{
+                    order: { xs: 1, md: 3 },
+                    minWidth: 0,
+                }}
                 slotProps={{
                     input: {
                         startAdornment: (
@@ -177,15 +143,28 @@ const SearchBar = ({
                                 ) : (
                                     <Typography
                                         variant="caption"
+                                        color="text.secondary"
                                         sx={{
-                                            px: 0.8,
-                                            py: 0.3,
-                                            border: 1,
-                                            borderColor: 'divider',
-                                            borderRadius: 1,
+                                            // hint keyboard nggak relevan di layar sentuh/sempit
+                                            display: { xs: 'none', lg: 'block' },
+                                            whiteSpace: 'nowrap',
                                         }}
                                     >
-                                        /
+                                        press{' '}
+                                        <Box
+                                            component="kbd"
+                                            sx={{
+                                                border: 1,
+                                                borderColor: 'divider',
+                                                borderRadius: 0.5,
+                                                px: 0.5,
+                                                py: 0.2,
+                                                color: 'text.secondary',
+                                            }}
+                                        >
+                                            /
+                                        </Box>{' '}
+                                        to search
                                     </Typography>
                                 )}
                             </InputAdornment>
@@ -193,6 +172,67 @@ const SearchBar = ({
                     },
                 }}
             />
+
+            {/* Category + Button: di mobile satu baris di bawah input */}
+            <Box
+                sx={{
+                    display: 'contents',
+                }}
+            />
+
+            <FormControl
+                size="small"
+                sx={{
+                    order: { xs: 2, md: 1 },
+                    width: { xs: '100%', md: 160 },
+                    flexShrink: 0,
+                }}
+            >
+                <InputLabel id="search-category-label">Category</InputLabel>
+
+                <Select
+                    labelId="search-category-label"
+                    id="search-category"
+                    value={category}
+                    label="Category"
+                    onChange={(event) => setCategory(event.target.value)}
+                >
+                    {categories.map((item) => (
+                        <MenuItem key={item.value} value={item.value}>
+                            {item.label}
+                        </MenuItem>
+                    ))}
+                </Select>
+            </FormControl>
+
+            {/* Divider: hanya di desktop */}
+            <Box
+                sx={{
+                    order: 2,
+                    width: '1px',
+                    height: 36,
+                    bgcolor: 'divider',
+                    flexShrink: 0,
+                    display: { xs: 'none', md: 'block' },
+                }}
+            />
+
+            {/* Search Button */}
+            <Button
+                variant="contained"
+                disableElevation
+                onClick={handleSearch}
+                startIcon={<SearchIcon />}
+                sx={{
+                    order: 4,
+                    flexShrink: 0,
+                    height: 40,
+                    px: 3,
+                    width: { xs: '100%', md: 'auto' },
+                }}
+            >
+                Search
+            </Button>
         </Paper>
     );
 };

@@ -1,9 +1,10 @@
 import { Drawer } from '@mui/material';
 import { SidebarContent } from './SidebarContent';
+import type { Article } from '@/types/article';
 
 interface MobileSidebarProps {
     open: boolean;
-    activePage?: string;
+    selectedArticle?: Article | null | undefined;
     bookmarkCount?: number;
     onNavigate?: (page: string) => void;
     onClose?: () => void;
@@ -12,7 +13,7 @@ interface MobileSidebarProps {
 
 const MobileSidebar = ({
     open,
-    activePage = 'home',
+    selectedArticle,
     bookmarkCount = 0,
     onNavigate,
     onClose,
@@ -42,8 +43,8 @@ const MobileSidebar = ({
             }}
         >
             <SidebarContent
-                activePage={activePage}
                 bookmarkCount={bookmarkCount}
+                selectedArticle={selectedArticle}
                 collapsed={false}
                 mobile={true}
                 onNavigate={onNavigate}
