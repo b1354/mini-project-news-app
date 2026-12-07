@@ -26,10 +26,6 @@ interface SidebarContentProps {
     onArticleClose?: () => void;
     onBookmark?: (article: Article) => void;
     isBookmarked?: boolean;
-    onShare?: (article: Article) => void;
-    totalArticles?: number;
-    totalBookmarks?: number;
-    topSources?: Array<{ name: string; count: number; percentage: number }>;
 }
 
 export const SidebarContent = ({
@@ -39,10 +35,6 @@ export const SidebarContent = ({
     onArticleClose = () => { },
     onBookmark,
     isBookmarked = false,
-    onShare,
-    totalArticles = 0,
-    totalBookmarks = 0,
-    topSources = [],
 }: SidebarContentProps) => {
     const dispatch = useAppDispatch();
     return (
@@ -135,14 +127,9 @@ export const SidebarContent = ({
                         onClose={onArticleClose}
                         onBookmark={onBookmark}
                         isBookmarked={isBookmarked}
-                        onShare={onShare}
                     />
                 ) : (
-                    <DashboardSidebar
-                        totalArticles={totalArticles}
-                        totalBookmarks={totalBookmarks}
-                        topSources={topSources}
-                    />
+                    <DashboardSidebar/>
                 )}
             </Box>
         </Box>

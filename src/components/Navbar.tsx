@@ -48,7 +48,7 @@ const Navbar = ({ sidebarCollapsed = false, onToggleSidebar }: NavbarProps) => {
                             aria-label={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
                             size="small"
                         >
-                            {sidebarCollapsed ? (
+                            {!sidebarCollapsed ? (
                                 <ChevronLeftRoundedIcon />
                             ) : (
                                 <ChevronRightRoundedIcon />
