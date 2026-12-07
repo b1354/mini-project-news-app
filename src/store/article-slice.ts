@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { Article } from '@/types/article';
+import { getBookmarks, saveBookmarks } from '@/utils/get-bookmark';
 
 interface ArticleState {
     bookmarks: Article[];
@@ -8,7 +9,7 @@ interface ArticleState {
 }
 
 const initialState: ArticleState = {
-    bookmarks: [],
+    bookmarks: getBookmarks(),
     articles: [],
     activeArticles: null
 };
@@ -22,23 +23,26 @@ const articleSlice = createSlice({
         },
 
         setActiveArticels: (state, action: PayloadAction<Article | null>) => {
-            state.activeArticles = action.payload
+            state.activeArticles = action.payload;
         },
 
         addBookmark: (state, action: PayloadAction<Article>) => {
             const exists = state.bookmarks.some(
-                (article) => article.url === action.payload.url
+                article => article.url === action.payload.url
             );
 
             if (!exists) {
                 state.bookmarks.push(action.payload);
+                saveBookmarks(state.bookmarks);
             }
         },
 
         removeBookmark: (state, action: PayloadAction<string>) => {
             state.bookmarks = state.bookmarks.filter(
-                (article) => article.url !== action.payload
+                article => article.url !== action.payload
             );
+
+            saveBookmarks(state.bookmarks);
         },
     },
 });
@@ -50,4 +54,4 @@ export const {
     removeBookmark,
 } = articleSlice.actions;
 
-export { articleSlice }
+export { articleSlice };

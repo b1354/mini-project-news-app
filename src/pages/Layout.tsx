@@ -24,10 +24,10 @@ export default function Layout({
     bookmarkCount = 0,
     onNavigate,
 }: LayoutProps) {
-    const {open} = useAppSelector((state) => state.sidebar)
+    const { open } = useAppSelector((state) => state.sidebar)
     const { isMobile } = useBreakpoint();
     const { activeArticles } = useAppSelector((state) => state.article)
-    
+
     const dispatch = useAppDispatch()
 
     return (
@@ -56,7 +56,6 @@ export default function Layout({
                 <Box
                     component="main"
                     sx={{
-                        flex: 1,
                         width: '100%',
                         maxWidth: 1800,
                         mx: 'auto',
@@ -66,6 +65,13 @@ export default function Layout({
                             md: 4,
                         },
                         boxSizing: 'border-box',
+
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: {
+                            xs: 4,
+                            md: 6,
+                        },
                     }}
                 >
                     {children}

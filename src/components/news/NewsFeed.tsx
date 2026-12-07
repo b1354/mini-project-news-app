@@ -5,26 +5,39 @@ import { Box, Typography } from '@mui/material';
 import NewsCard from './NewsCard';
 import SearchBar from '../UI/CSearchbar';
 import { useArticles } from '@/services/articles/articles.queries';
-import type { Article, GetArticlesParams } from '@/types/article';
-import { setActiveArticels } from '@/store/article-slice';
-import { useAppDispatch } from '@/store/redux-hook';
-import { openSidebar } from '@/store/sidebar-slice';
 
-// import { DUMMY_ARTICLES } from '@/config/constant';
+import type { Article, GetArticlesParams } from '@/types/article';
+
+import {
+    setActiveArticels,
+    addBookmark,
+    removeBookmark,
+} from '@/store/article-slice';
+
+import {
+    useAppDispatch,
+    useAppSelector,
+} from '@/store/redux-hook';
+
+import { openSidebar } from '@/store/sidebar-slice';
 
 const MAX_ARTICLES = 5;
 
 const NewsFeed = () => {
     const dispatch = useAppDispatch();
-    
-    const [searchParams, setSearchParams] = useState<GetArticlesParams>({
-        country: 'us',
-    });
 
-    const { data, isLoading, isFetching, error } = useArticles(searchParams);
+    const bookmarks = useAppSelector(
+        (state) => state.article.bookmarks
+    );
+
+    const [searchParams, setSearchParams] =
+        useState<GetArticlesParams>({
+            country: 'us',
+        });
+
+    const { data, isLoading, error } = useArticles(searchParams);
+
     const articles = (data?.articles ?? []).slice(0, MAX_ARTICLES);
-
-    // const articles = DUMMY_ARTICLES
 
     const handleSearch = (query: string, category: string) => {
         if (!query.trim() && category === 'all') {
@@ -33,16 +46,28 @@ const NewsFeed = () => {
         }
 
         setSearchParams({
+            country: 'us',
             q: query.trim() || undefined,
-            category: category === 'all' ? undefined : category,
-            country: undefined,
+            ...(category !== 'all' && { category }),
         });
     };
 
     const handleCardClick = (article: Article) => {
-        dispatch(setActiveArticels(article))
-        dispatch(openSidebar())
-    }
+        dispatch(setActiveArticels(article));
+        dispatch(openSidebar());
+    };
+
+    const handleBookmarkClick = (article: Article) => {
+        const exists = bookmarks.some(
+            (item) => item.url === article.url
+        );
+
+        dispatch(
+            exists
+                ? removeBookmark(article.url)
+                : addBookmark(article)
+        );
+    };
 
     return (
         <Box
@@ -59,17 +84,13 @@ const NewsFeed = () => {
 
             <SearchBar onSearch={handleSearch} />
 
-            {isLoading && <Typography>Loading articles...</Typography>}
+            {isLoading && (
+                <Typography>Loading articles...</Typography>
+            )}
 
             {error && (
                 <Typography color="error">
                     Failed to load articles.
-                </Typography>
-            )}
-
-            {isFetching && !isLoading && (
-                <Typography variant="caption" color="text.secondary">
-                    Updating articles...
                 </Typography>
             )}
 
@@ -82,20 +103,25 @@ const NewsFeed = () => {
             <Box
                 sx={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))',
+                    gridTemplateColumns:
+                        'repeat(auto-fill, minmax(min(260px, 100%), 1fr))',
                     gap: 2,
                     width: '100%',
                 }}
             >
-                {articles.map((article, index) => (
+                {articles.map((article) => (
                     <NewsCard
-                        key={`${article.url}-${index}`}
+                        key={article.url}
                         article={article}
-                        onClick={(article) =>
-                            handleCardClick(article)
-                        }
-                        isBookmarked={false}
-                        sx={{ width: '100%', maxWidth: '100%' }}
+                        onClick={handleCardClick}
+                        isBookmarked={bookmarks.some(
+                            (item) => item.url === article.url
+                        )}
+                        onBookmarkClick={handleBookmarkClick}
+                        sx={{
+                            width: '100%',
+                            maxWidth: '100%',
+                        }}
                     />
                 ))}
             </Box>
