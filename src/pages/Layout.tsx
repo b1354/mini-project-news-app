@@ -57,6 +57,7 @@ export default function Layout({
                     component="main"
                     sx={{
                         width: '100%',
+                        minHeight: '100vh',
                         maxWidth: 1800,
                         mx: 'auto',
                         p: {
