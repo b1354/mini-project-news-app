@@ -27,14 +27,12 @@ interface ArticleDetailSidebarProps {
 const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
 
-    return date.toLocaleDateString('en-US', {
-        weekday: 'short',
-        year: 'numeric',
+    // time di samain
+    return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
         month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
+        year: 'numeric',
+    })
 };
 
 export const ArticleDetailSidebar = ({
