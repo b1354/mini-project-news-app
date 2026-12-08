@@ -189,7 +189,7 @@ const ErrorFallback = ({
               <Button
                 variant="outlined"
                 color="inherit"
-                onClick={() => window.location.reload()}
+                onClick={() => {window.location.reload()}}
               >
                 Reload Page
               </Button>

@@ -10,8 +10,13 @@ import '@/index.css'
 import AppThemeProvider from '@/providers/AppThemeProvider'
 import ErrorBoundary from '@/components/error-boundary/ErrorBoundary'
 
+const rootElement = document.getElementById('root');
 
-createRoot(document.getElementById('root')!).render(
+if (!rootElement) {
+  throw new Error('Root element not found');
+}
+
+createRoot(rootElement).render(
   <StrictMode>
     <Provider store={store}>
       <AppThemeProvider>

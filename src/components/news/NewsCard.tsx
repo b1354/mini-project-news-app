@@ -1,3 +1,5 @@
+import type { SystemStyleObject } from '@mui/system';
+
 import {
     Box,
     Card,
@@ -6,8 +8,8 @@ import {
     Typography,
     IconButton,
     Tooltip,
-    type SxProps,
     Divider,
+    type Theme,
 } from '@mui/material';
 
 import BookmarkRoundedIcon from '@mui/icons-material/BookmarkRounded';
@@ -20,9 +22,9 @@ import type { Article } from '@/types/article';
 interface NewsCardProps {
     article: Article;
     onClick?: (article: Article) => void;
-    sx?: SxProps;
     isBookmarked?: boolean;
     onBookmarkClick?: (article: Article) => void;
+    sx: SystemStyleObject<Theme>
 }
 
 const NewsCard = ({
@@ -120,7 +122,7 @@ const NewsCard = ({
                             fontWeight: 600,
                             display: '-webkit-box',
                             WebkitLineClamp: 2,
-                            WebkitBoxOrient: 'vertical',
+                            'webkit-box-orient': 'vertical',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             minHeight: '3em',
@@ -137,14 +139,14 @@ const NewsCard = ({
                         sx={{
                             display: '-webkit-box',
                             WebkitLineClamp: 3,
-                            WebkitBoxOrient: 'vertical',
+                            'webkit-box-orient': 'vertical',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             lineHeight: 1.5,
                             minHeight: '4.5em',
                         }}
                     >
-                        {article.description || 'No description available.'}
+                        {article.description ?? 'No description available.'}
                     </Typography>
 
                     <Box sx={{ flexGrow: 1 }} />
@@ -172,7 +174,7 @@ const NewsCard = ({
                                 whiteSpace: 'nowrap',
                             }}
                         >
-                            {article.source?.name || 'Unknown Source'}
+                            {article.source.name || 'Unknown Source'}
                         </Typography>
 
                         <Typography

@@ -1,6 +1,7 @@
 
+import { type SystemStyleObject } from '@mui/system';
+import { Box, Skeleton, type Theme } from '@mui/material';
 import { useState } from 'react';
-import { Box, Skeleton, type SxProps } from '@mui/material';
 import CImagePlaceholder from './CImagePlaceholder';
 
 interface CImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
@@ -11,7 +12,7 @@ interface CImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
   borderRadius?: number | string;
   classNameImg?: string;
-  sx?: SxProps
+  sx?: SystemStyleObject<Theme>
 }
 
 const CImage = (props: CImageProps) => {
@@ -49,8 +50,8 @@ const CImage = (props: CImageProps) => {
           component="img"
           src={props.src}
           alt={props.alt}
-          onLoad={() => setLoaded(true)}
-          onError={() => setError(true)}
+          onLoad={() => { setLoaded(true) }}
+          onError={() => { setError(true) }}
           className={props.classNameImg}
           sx={{
             display: 'block',

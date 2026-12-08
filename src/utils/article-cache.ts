@@ -1,3 +1,4 @@
+
 import type { Article } from '@/types/article';
 
 const CACHE_KEY = 'articles_cache';
@@ -8,8 +9,25 @@ interface ArticleCache {
     timestamp: number;
 }
 
+// Validasi struktur dasar cache
+const isArticleCache = (value: unknown): value is ArticleCache => {
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+
+    if (!('articles' in value) || !('timestamp' in value)) {
+        return false;
+    }
+
+    return (
+        Array.isArray(value.articles) &&
+        typeof value.timestamp === 'number' &&
+        Number.isFinite(value.timestamp)
+    );
+};
+
 export const articleCache = {
-    save(articles: Article[]) {
+    save(articles: Article[]): void {
         try {
             const cache: ArticleCache = {
                 articles,
@@ -28,24 +46,38 @@ export const articleCache = {
 
             if (!raw) return null;
 
-            const cache: ArticleCache = JSON.parse(raw);
+            const parsed: unknown = JSON.parse(raw);
 
-            const isExpired =
-                Date.now() - cache.timestamp >= CACHE_DURATION;
-
-            if (isExpired) {
-                localStorage.removeItem(CACHE_KEY);
+            if (!isArticleCache(parsed)) {
+                this.clear();
                 return null;
             }
 
-            return cache.articles;
+            const isExpired =
+                Date.now() - parsed.timestamp >= CACHE_DURATION;
+
+            if (isExpired) {
+                this.clear();
+                return null;
+            }
+
+            return parsed.articles;
         } catch {
-            localStorage.removeItem(CACHE_KEY);
+            try {
+                localStorage.removeItem(CACHE_KEY);
+            } catch {
+                // localStorage mungkin tidak tersedia
+            }
+
             return null;
         }
     },
 
-    clear() {
-        localStorage.removeItem(CACHE_KEY);
+    clear(): void {
+        try {
+            localStorage.removeItem(CACHE_KEY);
+        } catch (error) {
+            console.error('Failed to clear article cache:', error);
+        }
     },
 };

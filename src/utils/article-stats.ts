@@ -43,15 +43,15 @@ export const getArticleStats = (
     );
 
     // Hitung artikel per source
-    const sourceCounts = uniqueArticles.reduce(
+    const sourceCounts = uniqueArticles.reduce<Record<string, number>>(
         (acc, article) => {
-            const name = article.source?.name || 'Unknown Source';
+            const name = article.source.name || 'Unknown Source';
 
             acc[name] = (acc[name] ?? 0) + 1;
 
             return acc;
         },
-        {} as Record<string, number>
+        {}
     );
 
     const totalArticles = uniqueArticles.length;

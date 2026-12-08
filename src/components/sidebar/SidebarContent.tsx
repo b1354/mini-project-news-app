@@ -32,7 +32,7 @@ export const SidebarContent = ({
     mobile = false,
     onToggleCollapse,
     selectedArticle = null,
-    onArticleClose = () => { },
+    onArticleClose = () => null,
     onBookmark,
     isBookmarked = false,
 }: SidebarContentProps) => {

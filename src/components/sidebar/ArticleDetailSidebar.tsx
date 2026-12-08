@@ -113,7 +113,7 @@ export const ArticleDetailSidebar = ({
                     gap: 1,
                 }}
             >
-                {article.source?.name && (
+                {article.source.name && (
                     <Chip
                         label={article.source.name}
                         size="small"
@@ -245,7 +245,7 @@ export const ArticleDetailSidebar = ({
             )}
 
             {/* Actions */}
-            {(onBookmark || onShare) && (
+            {(onBookmark ?? onShare) && (
                 <Box
                     sx={{
                         display: 'flex',
@@ -265,7 +265,7 @@ export const ArticleDetailSidebar = ({
                             }
                         >
                             <IconButton
-                                onClick={() => onBookmark(article)}
+                                onClick={() => {onBookmark(article)}}
                                 color={isBookmarked ? 'primary' : 'default'}
                                 aria-label={
                                     isBookmarked
@@ -295,7 +295,7 @@ export const ArticleDetailSidebar = ({
                     {onShare && (
                         <Tooltip title="Share article">
                             <IconButton
-                                onClick={() => onShare(article)}
+                                onClick={() => {onShare(article)}}
                                 aria-label="Share article"
                                 sx={{
                                     borderRadius: 2,

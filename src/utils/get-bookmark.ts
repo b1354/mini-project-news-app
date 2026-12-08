@@ -5,7 +5,10 @@ const BOOKMARK_KEY = 'bookmarks';
 export const getBookmarks = (): Article[] => {
     try {
         const data = localStorage.getItem(BOOKMARK_KEY);
-        return data ? JSON.parse(data) : [];
+
+        if (!data) return [];
+
+        return JSON.parse(data) as Article[];
     } catch {
         return [];
     }

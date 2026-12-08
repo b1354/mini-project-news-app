@@ -1,3 +1,5 @@
+
+
 import {
     Box,
     Button,
@@ -11,13 +13,14 @@ import {
     Paper,
     InputLabel,
     Typography,
-    type SxProps,
+    type Theme,
 } from '@mui/material';
 
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 
 import { useState, useRef, useEffect } from 'react';
+import type { SystemStyleObject } from '@mui/system';
 
 export interface SearchCategory {
     value: string;
@@ -28,7 +31,7 @@ interface SearchBarProps {
     categories?: SearchCategory[];
     onSearch?: (query: string, category: string) => void;
     placeholder?: string;
-    sx?: SxProps;
+    sx?: SystemStyleObject<Theme>
 }
 
 const defaultCategories: SearchCategory[] = [
@@ -107,7 +110,7 @@ const SearchBar = ({
             <TextField
                 inputRef={inputRef}
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {setQuery(event.target.value)}}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter') {
                         handleSearch();
@@ -135,7 +138,7 @@ const SearchBar = ({
                                     <Tooltip title="Clear search">
                                         <IconButton
                                             size="small"
-                                            onClick={() => setQuery('')}
+                                            onClick={() => {setQuery('')}}
                                         >
                                             <ClearIcon fontSize="small" />
                                         </IconButton>
@@ -195,7 +198,7 @@ const SearchBar = ({
                     id="search-category"
                     value={category}
                     label="Category"
-                    onChange={(event) => setCategory(event.target.value)}
+                    onChange={(event) => {setCategory(event.target.value)}}
                 >
                     {categories.map((item) => (
                         <MenuItem key={item.value} value={item.value}>

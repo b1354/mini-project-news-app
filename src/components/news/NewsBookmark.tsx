@@ -91,7 +91,7 @@ const NewsBookmark = () => {
             >
                 {bookmarks.map((article, index) => (
                     <NewsCard
-                        key={`${article.url}-${index}`}
+                        key={`${article.url}-${String(index)}`}
                         article={article}
                         onClick={handleCardClick}
                         isBookmarked

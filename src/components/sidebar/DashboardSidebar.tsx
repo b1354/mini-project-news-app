@@ -280,7 +280,7 @@ export const DashboardSidebar = () => {
                                         <Box
                                             sx={{
                                                 height: '100%',
-                                                width: `${source.percentage}%`,
+                                                width: `${String(source.percentage)}%`,
                                                 bgcolor: 'primary.main',
                                                 borderRadius: 3,
                                                 transition:

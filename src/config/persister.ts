@@ -1,6 +1,6 @@
-import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
+import {createAsyncStoragePersister} from "@tanstack/query-async-storage-persister"
 
-export const persister = createSyncStoragePersister({
+export const persister = createAsyncStoragePersister({
   storage: window.localStorage,
   key: 'news_cache',
 });

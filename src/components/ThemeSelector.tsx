@@ -8,8 +8,10 @@ import {
     Divider,
     Box,
     Stack,
-    type SxProps,
+    type Theme,
 } from '@mui/material';
+
+import { type SystemStyleObject } from '@mui/system'
 
 import CheckIcon from '@mui/icons-material/Check';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
@@ -56,12 +58,12 @@ const getThemePreviewColors = (themeName: ThemeName, mode: ThemeMode) => {
         primary: palette.primary.main,
         background: palette.background.default,
         paper: palette.background.paper,
-        secondary: palette.secondary?.main,
+        secondary: palette.secondary.main,
     };
 };
 
 // Color preview dot component
-const ColorDot = ({ color, size = 12, sx }: { color: string; size?: number; sx?: SxProps }) => (
+const ColorDot = ({ color, size = 12, sx }: { color: string; size?: number; sx?: SystemStyleObject<Theme> }) => (
     <Box
         sx={{
             width: size,
@@ -99,7 +101,7 @@ const ThemeSelector = () => {
         <>
             <Tooltip title="Change Appearance">
                 <IconButton
-                    onClick={(event) => setAnchorEl(event.currentTarget)}
+                    onClick={(event) => {setAnchorEl(event.currentTarget)}}
                 >
                     <InvertColors />
                 </IconButton>
@@ -108,7 +110,7 @@ const ThemeSelector = () => {
             <Menu
                 anchorEl={anchorEl}
                 open={open}
-                onClose={() => setAnchorEl(null)}
+                onClose={() => {setAnchorEl(null)}}
                 slotProps={{
                     paper: {
                         sx: {
@@ -122,7 +124,7 @@ const ThemeSelector = () => {
                     <MenuItem
                         key={option.value}
                         selected={currentMode === option.value}
-                        onClick={() => handleSelectMode(option.value)}
+                        onClick={() =>{ handleSelectMode(option.value)}}
                     >
                         <ListItemIcon>
                             {option.icon}
@@ -145,7 +147,7 @@ const ThemeSelector = () => {
                         <MenuItem
                             key={option.value}
                             selected={currentTheme === option.value}
-                            onClick={() => handleSelectTheme(option.value)}
+                            onClick={() => {handleSelectTheme(option.value)}}
                         >
                             <ListItemIcon>
                                 {currentTheme === option.value && (
